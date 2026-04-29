@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我们订婚啦</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background: #0d0d0d;
+        overflow-x: hidden;
+        font-family: 'STKaiti', 'KaiTi', '楷体', 'Microsoft YaHei', serif;
+        height: 100vh;
+        cursor: default;
+    }
+
+    /* ===== 封面 ===== */
+    #cover {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: linear-gradient(135deg, #1a0a0a 0%, #2d1520 40%, #1a0a20 70%, #0d0d15 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        transition: opacity 1.8s ease, visibility 1.8s ease;
+    }
+
+    #cover::before {
+        content: "";
+        position: absolute;
+        width: 100%; height: 100%;
+        background: 
+            radial-gradient(circle at 20% 80%, rgba(255,140,160,0.08) 0%, transparent 50%),
+            radial-gradient(circle at 80% 20%, rgba(255,180,150,0.06) 0%, transparent 50%),
+            radial-gradient(circle at 50% 50%, rgba(255,200,170,0.04) 0%, transparent 70%);
+    }
+
+    .cover-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .ring-icon {
+        font-size: 70px;
+        margin-bottom: 20px;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-12px); }
+    }
+
+    .cover-title {
+        font-size: 4rem;
+        color: #f8d5c4;
+        letter-spacing: 8px;
+        text-shadow: 0 0 40px rgba(255,160,140,0.4), 0 0 80px rgba(255,120,100,0.2);
+        margin-bottom: 16px;
+        font-weight: normal;
+    }
+
+    .cover-names {
+        font-size: 2.2rem;
+        color: #e8c0b0;
+        letter-spacing: 6px;
+        margin-bottom: 12px;
+        font-weight: normal;
+    }
+
+    .cover-date {
+        font-size: 1.1rem;
+        color: rgba(220,180,160,0.7);
+        letter-spacing: 3px;
+        margin-bottom: 50px;
+    }
+
+    .cover-line {
+        width: 80px;
+        height: 1px;
+        background: rgba(220,160,140,0.5);
+        margin: 0 auto 50px;
+    }
+
+    #startBtn {
+        padding: 16px 55px;
+        font-size: 1.3rem;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(220,160,140,0.5);
+        color: #e8c0b0;
+        border-radius: 50px;
+        cursor: pointer;
+        letter-spacing: 5px;
+        backdrop-filter: blur(10px);
+        transition: all 0.5s ease;
+        font-family: inherit;
+    }
+
+    #startBtn:hover {
+        background: rgba(220,150,130,0.15);
+        box-shadow: 0 0 50px rgba(255,150,120,0.25);
+        border-color: rgba(255,170,140,0.7);
+    }
+
+    .hidden {
+        opacity: 0 !important;
+        visibility: hidden !important;
+    }
+
+    /* ===== 画廊容器 ===== */
+    #gallery {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        padding: 50px;
+        display: none;
+        background: radial-gradient(ellipse at center, #1a1015 0%, #0d0d0d 80%);
+    }
+
+    .memory-item {
+        position: absolute;
+        opacity: 0;
+        transition: all 1.5s cubic-bezier(0.23, 0.68, 0.32, 1.05);
+        border-radius: 14px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        background: #1a1a1a;
+        padding: 8px;
+        max-width: 300px;
+        cursor: grab;
+        user-select: none;
+    }
+
+    .memory-item img {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        display: block;
+        pointer-events: none;
+    }
+
+    .memory-item.video-card {
+        background: rgba(20,10,15,0.9);
+        padding: 4px;
+        max-width: 580px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    }
+
+    .memory-item.show {
+        opacity: 1;
+        transform: translate(0, 0) rotate(0deg) scale(1) !important;
+    }
+
+    /* ===== 底部结束语 ===== */
+    .ending {
+        position: fixed;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(220,170,150,0.6);
+        font-size: 1rem;
+        letter-spacing: 4px;
+        z-index: 50;
+        opacity: 0;
+        transition: opacity 2s ease;
+        text-align: center;
+    }
+    .ending.show {
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== 封面 ===== -->
+<div id="cover">
+    <div class="cover-content">
+        <div class="ring-icon">💍</div>
+        <h1 class="cover-title">我们订婚啦</h1>
+        <div class="cover-line"></div>
+        <p class="cover-names">新郎：胡晓阳  &nbsp;❤&nbsp;  新娘：范怡冰</p >
+        <p class="cover-date">执子之手 · 与子偕老</p >
+        <button id="startBtn">轻 轻 打 开</button>
+    </div>
+</div>
+
+<!-- ===== 画廊 ===== -->
+<div id="gallery">
+    <div class="ending" id="ending">愿往后余生，冷暖有相知，喜乐有分享 ♥</div>
+</div>
+
+<!-- ===== 背景音乐 ===== -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const images = ['img1.jpg', 'img2.jpg', 'img3.jpg', 'img4.jpg', 'img5.jpg', 'img6.jpg', 'img7.jpg', 'img8.jpg', 'img9.jpg'];
+    const videoHtml = ``;
+    const gallery = document.getElementById('gallery');
+    const cover = document.getElementById('cover');
+    const music = document.getElementById('bgMusic');
+    const startBtn = document.getElementById('startBtn');
+    const ending = document.getElementById('ending');
+
+    // 不规则位置
+    function randomStyle(index, total) {
+        const positions = [
+            { left: '5%', top: '5%', rot: -5, s: 0.8 },
+            { left: '55%', top: '3%', rot: 4, s: 0.9 },
+            { left: '8%', top: '45%', rot: -3, s: 0.85 },
+            { left: '62%', top: '40%', rot: 6, s: 0.9 },
+            { left: '12%', top: '78%', rot: -6, s: 0.8 },
+            { left: '58%', top: '75%', rot: 3, s: 0.85 },
+            { left: '35%', top: '15%', rot: -4, s: 0.9 },
+            { left: '40%', top: '60%', rot: 5, s: 0.85 },
+            { left: '25%', top: '35%', rot: -2, s: 0.8 },
+            { left: '70%', top: '22%', rot: 4, s: 0.9 },
+        ];
+        const pos = positions[index % positions.length];
+        return {
+            left: pos.left,
+            top: pos.top,
+            transform: `rotate(${pos.rot}deg) scale(${pos.s})`,
+        };
+    }
+
+    function createItems() {
+        const total = images.length + (videoHtml ? 1 : 0);
+        // 图片
+        images.forEach((src, idx) => {
+            const div = document.createElement('div');
+            div.className = 'memory-item';
+            const style = randomStyle(idx, total);
+            div.style.left = style.left;
+            div.style.top = style.top;
+            div.style.transform = style.transform;
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = '回忆' + (idx+1);
+            img.loading = 'lazy';
+            div.appendChild(img);
+            gallery.appendChild(div);
+        });
+
+        // 视频
+        if (videoHtml) {
+            const div = document.createElement('div');
+            div.className = 'memory-item video-card';
+            div.style.left = '50%'; div.style.top = '45%';
+            div.style.transform = 'translate(-50%, -50%) scale(0.85)';
+            div.innerHTML = videoHtml;
+            gallery.appendChild(div);
+        }
+    }
+
+    function showItems() {
+        const items = document.querySelectorAll('.memory-item');
+        items.forEach((item, i) => {
+            setTimeout(() => {
+                item.classList.add('show');
+            }, i * 1200 + 600);
+        });
+        // 显示结束语
+        setTimeout(() => {
+            ending.classList.add('show');
+        }, items.length * 1200 + 1200);
+    }
+
+    startBtn.addEventListener('click', () => {
+        music.play().catch(()=>{});
+        music.volume = 0.45;
+        cover.classList.add('hidden');
+        gallery.style.display = 'block';
+        setTimeout(showItems, 600);
+    });
+
+    createItems();
+
+    // ===== 拖拽功能 =====
+    let draggedItem = null;
+    let offsetX = 0, offsetY = 0;
+
+    gallery.addEventListener('mousedown', function(e) {
+        const item = e.target.closest('.memory-item');
+        if (!item) return;
+        if (!item.classList.contains('show')) return;
+        draggedItem = item;
+        const rect = item.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        item.style.cursor = 'grabbing';
+        item.style.transition = 'none';
+        item.style.zIndex = 1000;
+        e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function(e) {
+        if (!draggedItem) return;
+        draggedItem.style.left = (e.clientX - offsetX) + 'px';
+        draggedItem.style.top = (e.clientY - offsetY) + 'px';
+    });
+
+    document.addEventListener('mouseup', function() {
+        if (!draggedItem) return;
+        draggedItem.style.cursor = 'grab';
+        draggedItem.style.transition = 'all 1.5s cubic-bezier(0.23, 0.68, 0.32, 1.05)';
+        draggedItem.style.zIndex = '';
+        draggedItem = null;
+    });
+</script>
+
+</body>
+</html>
